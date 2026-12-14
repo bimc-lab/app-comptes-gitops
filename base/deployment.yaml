@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-comptes
+  labels: {app: app-comptes}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: app-comptes}
+  template:
+    metadata:
+      labels: {app: app-comptes}
+    spec:
+      imagePullSecrets:
+        - name: nexus-pull                    # créé par la plateforme (2.6), jamais dans Git
+      containers:
+        - name: app
+          image: app-comptes                  # remplacé par le digest de l'overlay
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: CHANGE_ME                # fixé par l'overlay
+          readinessProbe:
+            httpGet: {path: /actuator/health, port: 8080}
+            initialDelaySeconds: 20
+          livenessProbe:
+            httpGet: {path: /actuator/health, port: 8080}
+            initialDelaySeconds: 60
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: [ALL]}
+            seccompProfile: {type: RuntimeDefault}
