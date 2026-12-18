@@ -10,7 +10,7 @@ images:
     digest: sha256:59a60b90283fd5d73fb49882100e887ffb4c43c9954e3c8a97a07889aec296b8
 replicas:
   - name: app-comptes
-    count: 2
+    count: 1
 patches:
   - target: {kind: Deployment, name: app-comptes}
     patch: |-
