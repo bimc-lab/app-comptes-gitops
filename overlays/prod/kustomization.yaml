@@ -3,11 +3,11 @@ kind: Kustomization
 namespace: bimc-retail-prod
 resources: [../../base]
 commonAnnotations:
-  bimc.ma/version: "1.0.16"                   # ligne mise à jour avec le digest
+  bimc.ma/version: "1.0.20"                   # ligne mise à jour avec le digest
 images:
   - name: app-comptes
     newName: 192.168.57.30:8443/bimc/app-comptes          # nexus, docker-releases
-    digest: sha256:59a60b90283fd5d73fb49882100e887ffb4c43c9954e3c8a97a07889aec296b8
+    digest: sha256:31ade37e673a66d2c8d62aa6cddd87a587ffd05ed6d6f206aefd9c3915e6f107
 replicas:
   - name: app-comptes
     count: 1
